@@ -4,214 +4,289 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>To My Serendipity ❄️</title>
+<title>My Serendipity | Christmas Magic</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;
- font-family:Georgia,serif;color:white;
- text-align:center;overflow-x:hidden;
- background:linear-gradient(145deg,#17165b,#552b91,#b13c91,#176e91);
+ margin:0;min-height:100vh;overflow-x:hidden;
+ color:white;text-align:center;
+ font-family:Georgia,serif;
+ background:linear-gradient(145deg,#10164e,#492477,#a52d83,#126b8d);
 }
 body:before{
  content:"";position:fixed;inset:0;pointer-events:none;
- background:radial-gradient(circle at 15% 20%,#ff69c855,transparent 25%),
- radial-gradient(circle at 85% 70%,#38e5e555,transparent 30%);
+ background:
+ radial-gradient(circle at 15% 20%,#ff71c955,transparent 30%),
+ radial-gradient(circle at 85% 75%,#32e9e855,transparent 30%);
 }
-.snow{position:fixed;top:-20px;color:white;
- animation:fall linear infinite;pointer-events:none;z-index:5}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-.container{position:relative;z-index:2;max-width:650px;
- margin:auto;padding:55px 20px 70px}
-h1{font-size:clamp(32px,8vw,52px);color:#ffe58c;
- text-shadow:0 0 18px #ff70d8;margin-bottom:12px}
-.subtitle{font-size:17px;line-height:1.7}
-.glow{font-size:55px;filter:drop-shadow(0 0 14px #ffb8f6);
- animation:pulse 2s infinite}
-@keyframes pulse{50%{transform:scale(1.12)}}
-button{
- border:0;border-radius:30px;padding:14px 25px;
- font-size:16px;font-weight:bold;color:#47226f;
- background:linear-gradient(100deg,#ffe78e,#ff9ed8,#8df5ed);
- cursor:pointer;margin:12px 5px;box-shadow:0 5px 20px #0004;
+.container{
+ position:relative;z-index:2;
+ width:min(100%,680px);margin:auto;padding:35px 18px 65px;
 }
-button:active{transform:scale(.96)}
+h1{
+ color:#ffe68f;
+ font-size:clamp(34px,8vw,52px);
+ text-shadow:0 0 20px #ff7bdc;
+}
+h2{color:#ffe8a6}
+p{line-height:1.8}
+.top{font-size:45px;animation:shine 2s infinite}
+@keyframes shine{50%{transform:scale(1.1);filter:brightness(1.5)}}
 .panel{
- background:#ffffff18;border:1px solid #ffffff55;
- border-radius:25px;padding:25px;margin:25px 0;
- backdrop-filter:blur(12px);box-shadow:0 10px 35px #160d4840;
+ margin:25px 0;padding:25px 18px;
+ background:#ffffff17;border:1px solid #ffffff55;
+ border-radius:25px;backdrop-filter:blur(12px);
+ box-shadow:0 12px 35px #0003;
 }
+button{
+ border:0;border-radius:30px;padding:14px 22px;
+ margin:10px 5px;font-weight:bold;font-size:15px;
+ color:#48206e;
+ background:linear-gradient(110deg,#ffe58d,#ff9bd8,#83f5e7);
+ cursor:pointer;box-shadow:0 5px 20px #0004;
+}
+button:active{transform:scale(.95)}
+.music{
+ position:fixed;top:12px;right:12px;z-index:10;
+ font-size:12px;padding:11px 15px;
+}
+.envelope{font-size:90px;cursor:pointer;animation:shine 2s infinite}
 #letter,#gifts,#ending{display:none}
-.envelope{font-size:90px;cursor:pointer;
- animation:pulse 2s infinite}
-.gift{font-size:55px;cursor:pointer;display:inline-block;
- margin:12px;transition:.3s}
-.gift:hover{transform:translateY(-8px) rotate(8deg)}
-.message{font-size:18px;line-height:1.9;color:#fff8e9}
+.message{font-size:18px;line-height:2;color:#fff8e9}
+.gift{
+ display:inline-block;font-size:57px;margin:12px;
+ cursor:pointer;transition:.3s;
+}
+.gift:hover{transform:scale(1.2) rotate(8deg)}
 .small{font-size:13px;color:#e8dafa}
-footer{margin-top:45px;color:#ffe5fa;font-size:13px}
+#giftText{min-height:85px}
+.snow{
+ position:fixed;top:-25px;z-index:1;
+ pointer-events:none;color:white;
+ animation:fall linear infinite;
+}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+#stars{
+ position:fixed;inset:0;pointer-events:none;
+ z-index:8;overflow:hidden;
+}
+.spark{
+ position:absolute;animation:burst 1s ease-out forwards;
+ font-size:22px;
+}
+@keyframes burst{
+ 0%{transform:translate(0,0) scale(.3);opacity:1}
+ 100%{transform:translate(var(--x),var(--y)) scale(1.5);opacity:0}
+}
+footer{margin-top:40px;color:#ffe2fa;font-size:13px}
 </style>
 </head>
 <body>
-<div class="container">
- <div class="glow">❄️✨🎄✨❄️</div>
- <h1>A Christmas Wish</h1>
- <p class="subtitle">
- A little Christmas magic,<br>
- made especially for someone special...
- </p>
-<button onclick="toggleMusic()" id="musicBtn">
-🎵 PLAY CHRISTMAS MUSIC
+
+<button class="music" id="musicBtn" onclick="toggleMusic()">
+🎵 PLAY MUSIC
 </button>
- <div class="panel" id="start">
+
+<div id="stars"></div>
+
+<div class="container">
+ <div class="top">❄️ ✨ 🎄 ✨ ❄️</div>
+
+ <h1>A Christmas Wish</h1>
+ <p>A little Christmas magic, made just for you...</p>
+
+ <section class="panel" id="start">
   <div style="font-size:48px">💌</div>
-  <h2>Hey, My Serendipity!</h2>
-  <p class="subtitle">Someone has prepared a little surprise for you.</p>
+  <h2>Hello, My Serendipity!</h2>
+  <p>There is a little surprise waiting for you.</p>
   <div class="envelope" onclick="openLetter()">✉️</div>
   <button onclick="openLetter()">OPEN YOUR SURPRISE ✨</button>
-  <p class="small">A little secret is waiting inside...</p>
- </div>
+  <p class="small">A magical little journey begins here...</p>
+ </section>
 
- <div class="panel" id="letter">
-  <div class="glow">💌</div>
-  <h2 style="color:#ffe58c">A little note for you</h2>
-  <p class="message">
-   Some things in life are beautifully unexpected,
-   and meeting you is one of the most magical surprises of all.
-   <br><br>
-   This Christmas, I hope the world gives you as much happiness
-   as your presence brings.
-   <br><br>
-   You are a little piece of magic in my story.
-   <br><br>
-   Merry Christmas, my Serendipity! ❤️
-  </p>
-  <button onclick="showGifts()">THERE'S MORE! 🎁</button>
- </div>
+ <section class="panel" id="letter">
+  <div class="top">💌</div>
+  <h2>A Special Message For You</h2>
+  <p class="message" id="typedMessage"></p>
+  <button onclick="showGifts()">DISCOVER MORE 🎁</button>
+ </section>
 
- <div class="panel" id="gifts">
-  <h2 style="color:#ffe58c">Three little surprises 🎀</h2>
-  <p>Choose a gift and discover what's inside!</p>
+ <section class="panel" id="gifts">
+  <div class="top">🎁</div>
+  <h2>Three Little Surprises</h2>
+  <p>Pick a gift and see what's waiting inside!</p>
+
   <div>
-   <span class="gift" onclick="gift(0)">🎁</span>
-   <span class="gift" onclick="gift(1)">🎀</span>
-   <span class="gift" onclick="gift(2)">🎄</span>
+   <span class="gift" onclick="openGift(0)">🎁</span>
+   <span class="gift" onclick="openGift(1)">🎀</span>
+   <span class="gift" onclick="openGift(2)">🎄</span>
   </div>
-  <p id="giftText" class="message">Your surprises are waiting...</p>
-  <button onclick="showEnding()">ONE LAST THING ✨</button>
- </div>
 
- <div class="panel" id="ending">
-  <div class="glow">🌟</div>
-  <h1 style="font-size:35px">You are the magic!</h1>
-  <p class="message">
-   May your days sparkle,<br>
-   your dreams come true,<br>
-   and may happiness always find its way to you.
-   <br><br>
-   With a little Christmas magic,<br>
-   just for you. 💜
+  <p id="giftText" class="message">
+   Three little surprises are waiting for you...
   </p>
-  <div style="font-size:38px">🎄🎁❄️💫</div>
-  <p>Merry Christmas, My Serendipity!</p>
- </div>
+  <button onclick="showEnding()">ONE LAST SURPRISE 🌟</button>
+ </section>
 
- <footer>Made with a little magic & lots of wishes ✨</footer>
+ <section class="panel" id="ending">
+  <div class="top">🌟💖🌟</div>
+  <h1 style="font-size:37px">A Little Christmas Magic</h1>
+  <p class="message">
+   I hope your life is always filled with beautiful moments,
+   unexpected happiness and endless reasons to smile.
+   <br><br>
+   May every wish in your heart find its way to you.
+   <br><br>
+   Thank you for being a beautiful part of this story.
+   <br><br>
+   Merry Christmas, My Serendipity! ❤️
+  </p>
+  <div style="font-size:42px">🎄🎁❄️💫</div>
+  <p>You are a wonderful surprise in this world.</p>
+  <button onclick="celebrate()">MAKE A WISH ✨</button>
+ </section>
+
+ <footer>
+  Made with Christmas magic and lots of wishes 💜
+ </footer>
 </div>
+
 <script>
-function openLetter(){popSound();
- document.getElementById('start').style.display='none';
- document.getElementById('letter').style.display='block';
-}
-function showGifts(){
- document.getElementById('letter').style.display='none';
- document.getElementById('gifts').style.display='block';
-}
-const surprises=[
- "🎉 Surprise one: I hope you always have a reason to smile!",
- "💖 Surprise two: You deserve beautiful things and happy days!",
- "⭐ Surprise three: Never forget how special you are!"
-];
-let opened=[];
-function gift(n){
- if(opened.includes(n)){
-  document.getElementById('giftText').innerText=surprises[n];
-  return;
- }
- opened.push(n);
- document.getElementById('giftText').innerText=surprises[n];
-}
-function showEnding(){popSound();
- document.getElementById('gifts').style.display='none';
- document.getElementById('ending').style.display='block';
- window.scrollTo({top:0,behavior:'smooth'});
-}
-for(let i=0;i<35;i++){
- let s=document.createElement('div');
- s.className='snow';
- s.textContent=Math.random()>.5?'❄':'✦';
- s.style.left=Math.random()*100+'vw';
- s.style.fontSize=(10+Math.random()*15)+'px';
- s.style.animationDuration=(5+Math.random()*9)+'s';
- s.style.animationDelay=(-Math.random()*12)+'s';
- document.body.appendChild(s);
-}
-for(let i=0;i<35;i++){
-let audioCtx;
+const message =
+"Some things in life are beautifully unexpected, and meeting you is one of the most magical surprises of all. This Christmas, I hope the world gives you as much happiness as your presence brings. You are a little piece of magic in my story. Merry Christmas, my Serendipity! ❤️";
+
+let audio = null;
 let musicOn = false;
-let musicTimer;
+let musicTimer = null;
 
-function audioStart(){
- if(!audioCtx){
-  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function audioReady(){
+ if(!audio){
+  audio = new (window.AudioContext || window.webkitAudioContext)();
  }
- if(audioCtx.state === "suspended") audioCtx.resume();
+ if(audio.state === "suspended") audio.resume();
 }
 
-function playTone(freq, duration=0.2, volume=0.08){
- audioStart();
- const osc = audioCtx.createOscillator();
- const gain = audioCtx.createGain();
- osc.type = "sine";
- osc.frequency.value = freq;
- gain.gain.setValueAtTime(volume,audioCtx.currentTime);
+function tone(freq,duration=.2,volume=.07,type="sine"){
+ audioReady();
+ const osc=audio.createOscillator();
+ const gain=audio.createGain();
+ osc.type=type;
+ osc.frequency.setValueAtTime(freq,audio.currentTime);
+ gain.gain.setValueAtTime(volume,audio.currentTime);
  gain.gain.exponentialRampToValueAtTime(
-  0.001,audioCtx.currentTime+duration
+  .001,audio.currentTime+duration
  );
  osc.connect(gain);
- gain.connect(audioCtx.destination);
+ gain.connect(audio.destination);
  osc.start();
- osc.stop(audioCtx.currentTime+duration);
+ osc.stop(audio.currentTime+duration);
 }
 
 function popSound(){
- playTone(650,0.12,0.12);
- setTimeout(()=>playTone(950,0.15,0.07),70);
+ tone(700,.12,.10,"sine");
+ setTimeout(()=>tone(1050,.16,.07,"sine"),75);
 }
 
 function toggleMusic(){
- audioStart();
- musicOn = !musicOn;
- const btn = document.getElementById("musicBtn");
+ audioReady();
+ musicOn=!musicOn;
+ const btn=document.getElementById("musicBtn");
 
  if(musicOn){
-  btn.innerText = "🔇 STOP CHRISTMAS MUSIC";
-  const melody = [
+  btn.textContent="🔇 STOP MUSIC";
+  const notes=[
    523,659,784,659,587,698,880,784,
    659,784,988,880,784,659,587,523
   ];
   let i=0;
   musicTimer=setInterval(()=>{
    if(musicOn){
-    playTone(melody[i%melody.length],0.35,0.045);
+    tone(notes[i%notes.length],.34,.035,"sine");
     i++;
    }
-  },420);
+  },430);
  }else{
   clearInterval(musicTimer);
-  btn.innerText = "🎵 PLAY CHRISTMAS MUSIC";
+  btn.textContent="🎵 PLAY MUSIC";
  }
+}
+
+function celebrate(){
+ popSound();
+ for(let i=0;i<35;i++){
+  setTimeout(()=>spark(),i*35);
+ }
+}
+
+function spark(){
+ const el=document.createElement("span");
+ el.className="spark";
+ el.textContent=["✨","💖","⭐","❄️","🎉"][Math.floor(Math.random()*5)];
+ el.style.left="50%";
+ el.style.top="50%";
+ el.style.setProperty("--x",(Math.random()*400-200)+"px");
+ el.style.setProperty("--y",(Math.random()*400-200)+"px");
+ document.getElementById("stars").appendChild(el);
+ setTimeout(()=>el.remove(),1100);
+}
+
+function openLetter(){
+ popSound();
+ document.getElementById("start").style.display="none";
+ document.getElementById("letter").style.display="block";
+ typeMessage();
+}
+
+function typeMessage(){
+ const box=document.getElementById("typedMessage");
+ box.textContent="";
+ let i=0;
+ const timer=setInterval(()=>{
+  box.textContent+=message.charAt(i);
+  i++;
+  if(i>=message.length) clearInterval(timer);
+ },35);
+}
+
+function showGifts(){
+ popSound();
+ document.getElementById("letter").style.display="none";
+ document.getElementById("gifts").style.display="block";
+}
+
+const surprises=[
+ "🎉 Surprise one: May your smile never fade and your days always be bright!",
+ "💖 Surprise two: You deserve all the beautiful things this world can offer!",
+ "⭐ Surprise three: Never forget how special and wonderful you are!"
+];
+
+function openGift(n){
+ popSound();
+ document.getElementById("giftText").textContent=surprises[n];
+ celebrate();
+}
+
+function showEnding(){
+ popSound();
+ document.getElementById("gifts").style.display="none";
+ document.getElementById("ending").style.display="block";
+ celebrate();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// Snowfall
+for(let i=0;i<45;i++){
+ const s=document.createElement("div");
+ s.className="snow";
+ s.textContent=Math.random()>.5?"❄":"✦";
+ s.style.left=Math.random()*100+"vw";
+ s.style.fontSize=(10+Math.random()*17)+"px";
+ s.style.animationDuration=(6+Math.random()*9)+"s";
+ s.style.animationDelay=(-Math.random()*12)+"s";
+ document.body.appendChild(s);
 }
 </script>
 </body>
 </html>
+
+  
