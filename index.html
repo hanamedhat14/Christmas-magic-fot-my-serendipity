@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To My Serendipity ❄️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ font-family:Georgia,serif;color:white;
+ text-align:center;overflow-x:hidden;
+ background:linear-gradient(145deg,#17165b,#552b91,#b13c91,#176e91);
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ background:radial-gradient(circle at 15% 20%,#ff69c855,transparent 25%),
+ radial-gradient(circle at 85% 70%,#38e5e555,transparent 30%);
+}
+.snow{position:fixed;top:-20px;color:white;
+ animation:fall linear infinite;pointer-events:none;z-index:5}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.container{position:relative;z-index:2;max-width:650px;
+ margin:auto;padding:55px 20px 70px}
+h1{font-size:clamp(32px,8vw,52px);color:#ffe58c;
+ text-shadow:0 0 18px #ff70d8;margin-bottom:12px}
+.subtitle{font-size:17px;line-height:1.7}
+.glow{font-size:55px;filter:drop-shadow(0 0 14px #ffb8f6);
+ animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+button{
+ border:0;border-radius:30px;padding:14px 25px;
+ font-size:16px;font-weight:bold;color:#47226f;
+ background:linear-gradient(100deg,#ffe78e,#ff9ed8,#8df5ed);
+ cursor:pointer;margin:12px 5px;box-shadow:0 5px 20px #0004;
+}
+button:active{transform:scale(.96)}
+.panel{
+ background:#ffffff18;border:1px solid #ffffff55;
+ border-radius:25px;padding:25px;margin:25px 0;
+ backdrop-filter:blur(12px);box-shadow:0 10px 35px #160d4840;
+}
+#letter,#gifts,#ending{display:none}
+.envelope{font-size:90px;cursor:pointer;
+ animation:pulse 2s infinite}
+.gift{font-size:55px;cursor:pointer;display:inline-block;
+ margin:12px;transition:.3s}
+.gift:hover{transform:translateY(-8px) rotate(8deg)}
+.message{font-size:18px;line-height:1.9;color:#fff8e9}
+.small{font-size:13px;color:#e8dafa}
+footer{margin-top:45px;color:#ffe5fa;font-size:13px}
+</style>
+</head>
+<body>
+<div class="container">
+ <div class="glow">❄️✨🎄✨❄️</div>
+ <h1>A Christmas Wish</h1>
+ <p class="subtitle">
+ A little Christmas magic,<br>
+ made especially for someone special...
+ </p>
+
+ <div class="panel" id="start">
+  <div style="font-size:48px">💌</div>
+  <h2>Hey, My Serendipity!</h2>
+  <p class="subtitle">Someone has prepared a little surprise for you.</p>
+  <div class="envelope" onclick="openLetter()">✉️</div>
+  <button onclick="openLetter()">OPEN YOUR SURPRISE ✨</button>
+  <p class="small">A little secret is waiting inside...</p>
+ </div>
+
+ <div class="panel" id="letter">
+  <div class="glow">💌</div>
+  <h2 style="color:#ffe58c">A little note for you</h2>
+  <p class="message">
+   Some things in life are beautifully unexpected,
+   and meeting you is one of the most magical surprises of all.
+   <br><br>
+   This Christmas, I hope the world gives you as much happiness
+   as your presence brings.
+   <br><br>
+   You are a little piece of magic in my story.
+   <br><br>
+   Merry Christmas, my Serendipity! ❤️
+  </p>
+  <button onclick="showGifts()">THERE'S MORE! 🎁</button>
+ </div>
+
+ <div class="panel" id="gifts">
+  <h2 style="color:#ffe58c">Three little surprises 🎀</h2>
+  <p>Choose a gift and discover what's inside!</p>
+  <div>
+   <span class="gift" onclick="gift(0)">🎁</span>
+   <span class="gift" onclick="gift(1)">🎀</span>
+   <span class="gift" onclick="gift(2)">🎄</span>
+  </div>
+  <p id="giftText" class="message">Your surprises are waiting...</p>
+  <button onclick="showEnding()">ONE LAST THING ✨</button>
+ </div>
+
+ <div class="panel" id="ending">
+  <div class="glow">🌟</div>
+  <h1 style="font-size:35px">You are the magic!</h1>
+  <p class="message">
+   May your days sparkle,<br>
+   your dreams come true,<br>
+   and may happiness always find its way to you.
+   <br><br>
+   With a little Christmas magic,<br>
+   just for you. 💜
+  </p>
+  <div style="font-size:38px">🎄🎁❄️💫</div>
+  <p>Merry Christmas, My Serendipity!</p>
+ </div>
+
+ <footer>Made with a little magic & lots of wishes ✨</footer>
+</div>
+<script>
+function openLetter(){
+ document.getElementById('start').style.display='none';
+ document.getElementById('letter').style.display='block';
+}
+function showGifts(){
+ document.getElementById('letter').style.display='none';
+ document.getElementById('gifts').style.display='block';
+}
+const surprises=[
+ "🎉 Surprise one: I hope you always have a reason to smile!",
+ "💖 Surprise two: You deserve beautiful things and happy days!",
+ "⭐ Surprise three: Never forget how special you are!"
+];
+let opened=[];
+function gift(n){
+ if(opened.includes(n)){
+  document.getElementById('giftText').innerText=surprises[n];
+  return;
+ }
+ opened.push(n);
+ document.getElementById('giftText').innerText=surprises[n];
+}
+function showEnding(){
+ document.getElementById('gifts').style.display='none';
+ document.getElementById('ending').style.display='block';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+for(let i=0;i<35;i++){
+ let s=document.createElement('div');
+ s.className='snow';
+ s.textContent=Math.random()>.5?'❄':'✦';
+ s.style.left=Math.random()*100+'vw';
+ s.style.fontSize=(10+Math.random()*15)+'px';
+ s.style.animationDuration=(5+Math.random()*9)+'s';
+ s.style.animationDelay=(-Math.random()*12)+'s';
+ document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
