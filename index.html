@@ -60,7 +60,9 @@ footer{margin-top:45px;color:#ffe5fa;font-size:13px}
  A little Christmas magic,<br>
  made especially for someone special...
  </p>
-
+<button onclick="toggleMusic()" id="musicBtn">
+🎵 PLAY CHRISTMAS MUSIC
+</button>
  <div class="panel" id="start">
   <div style="font-size:48px">💌</div>
   <h2>Hey, My Serendipity!</h2>
@@ -117,7 +119,7 @@ footer{margin-top:45px;color:#ffe5fa;font-size:13px}
  <footer>Made with a little magic & lots of wishes ✨</footer>
 </div>
 <script>
-function openLetter(){
+function openLetter(){popSound();
  document.getElementById('start').style.display='none';
  document.getElementById('letter').style.display='block';
 }
@@ -139,7 +141,7 @@ function gift(n){
  opened.push(n);
  document.getElementById('giftText').innerText=surprises[n];
 }
-function showEnding(){
+function showEnding(){popSound();
  document.getElementById('gifts').style.display='none';
  document.getElementById('ending').style.display='block';
  window.scrollTo({top:0,behavior:'smooth'});
@@ -153,6 +155,62 @@ for(let i=0;i<35;i++){
  s.style.animationDuration=(5+Math.random()*9)+'s';
  s.style.animationDelay=(-Math.random()*12)+'s';
  document.body.appendChild(s);
+}
+for(let i=0;i<35;i++){
+let audioCtx;
+let musicOn = false;
+let musicTimer;
+
+function audioStart(){
+ if(!audioCtx){
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+ }
+ if(audioCtx.state === "suspended") audioCtx.resume();
+}
+
+function playTone(freq, duration=0.2, volume=0.08){
+ audioStart();
+ const osc = audioCtx.createOscillator();
+ const gain = audioCtx.createGain();
+ osc.type = "sine";
+ osc.frequency.value = freq;
+ gain.gain.setValueAtTime(volume,audioCtx.currentTime);
+ gain.gain.exponentialRampToValueAtTime(
+  0.001,audioCtx.currentTime+duration
+ );
+ osc.connect(gain);
+ gain.connect(audioCtx.destination);
+ osc.start();
+ osc.stop(audioCtx.currentTime+duration);
+}
+
+function popSound(){
+ playTone(650,0.12,0.12);
+ setTimeout(()=>playTone(950,0.15,0.07),70);
+}
+
+function toggleMusic(){
+ audioStart();
+ musicOn = !musicOn;
+ const btn = document.getElementById("musicBtn");
+
+ if(musicOn){
+  btn.innerText = "🔇 STOP CHRISTMAS MUSIC";
+  const melody = [
+   523,659,784,659,587,698,880,784,
+   659,784,988,880,784,659,587,523
+  ];
+  let i=0;
+  musicTimer=setInterval(()=>{
+   if(musicOn){
+    playTone(melody[i%melody.length],0.35,0.045);
+    i++;
+   }
+  },420);
+ }else{
+  clearInterval(musicTimer);
+  btn.innerText = "🎵 PLAY CHRISTMAS MUSIC";
+ }
 }
 </script>
 </body>
